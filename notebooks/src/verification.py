@@ -68,10 +68,9 @@ def relative_error(numerical_value: float | np.ndarray, reference_value: float |
         raise ValueError("reference_value must contain only finite values.")
 
     if np.any(reference_value == 0.0):
-    raise ValueError(
+        raise ValueError(
         "relative error is undefined when reference_value is zero. "
-        "Use absolute_error or is_within_tolerance instead."
-    )
+        "Use absolute_error or is_within_tolerance instead.")
 
     try:
         error = (np.abs(numerical_value - reference_value) / np.abs(reference_value))

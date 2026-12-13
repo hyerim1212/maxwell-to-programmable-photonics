@@ -11,6 +11,14 @@ from src.programmable import (
     lossy_programmable_matrix,
 )
 
+from src.programmable import (
+    programmable_matrix,
+    synthesize_phases_new,
+    lossy_programmable_matrix,
+    shape_fidelity,
+    average_transmission,
+)
+
 
 TOL = 1e-12
 
@@ -310,3 +318,35 @@ def test_singular_value_invariance():
         atol=1e-12,
         rtol=0,
     )
+
+def test_shape_fidelity_invariance():
+    target = COMPLEX_TARGET
+    U = 0.5 * np.exp(1j * 0.7) * target
+
+    assert shape_fidelity(U, target) == pytest.approx(
+        1.0, abs=TOL
+    )
+
+def test_average_transmission():
+    eta1, eta2 = 0.9, 0.4
+
+    U = programmable_matrix(
+        0.3, 1.2, 0.7,
+        theta1=0.6,
+        theta2=0.9,
+        eta1=eta1,
+        eta2=eta2,
+    )
+
+    expected = (eta1 + eta2) / 2
+
+    assert average_transmission(U) == pytest.approx(
+        expected, abs=TOL
+    )
+
+def test_shape_fidelity_rejects_zero_matrix():
+    with pytest.raises(ValueError):
+        shape_fidelity(
+            np.zeros((2, 2)),
+            np.eye(2),
+        )

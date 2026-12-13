@@ -1,8 +1,5 @@
 import numpy as np
 
-from .mzi import (coupler_matrix,phase_matrix, mzi_matrix,)
-
-
 def programmable_matrix(
     alpha,
     phi,
@@ -102,36 +99,25 @@ def synthesize_phases_new(U_target, tol=1e-12):
         )
 
     return alpha, phi, beta
-    
-def lossy_programmable_matrix(alpha, phi, beta, eta1, eta2):
-   
-    for eta in (eta1, eta2):
-        if (
-            not np.isscalar(eta)
-            or not np.isrealobj(eta)
-            or not np.isfinite(eta)
-            or not (0 <= eta <= 1)
-        ):
-            raise ValueError(
-                "Arm power transmission must be "
-                "finite and within [0, 1]."
-            )
 
-    C = coupler_matrix(np.pi / 4)
-
-    L = np.diag([
-        np.sqrt(eta1),
-        np.sqrt(eta2),
-    ])
-
-    return (phase_matrix(alpha) @ C @ phase_matrix(phi) @ L @ C @ phase_matrix(beta))
 
 def shape_fidelity(U, U_target):
+    """Normalized squared Frobenius overlap."""
+
     U = np.asarray(U, dtype=complex)
     U_target = np.asarray(U_target, dtype=complex)
 
+    if U.ndim != 2 or U_target.ndim != 2:
+        raise ValueError("Inputs must be matrices.")
+
     if U.shape != U_target.shape:
         raise ValueError("Matrix shapes must match.")
+
+    if (
+        not np.all(np.isfinite(U))
+        or not np.all(np.isfinite(U_target))
+    ):
+        raise ValueError("Matrices must be finite.")
 
     norm_U = np.linalg.norm(U, ord="fro")
     norm_target = np.linalg.norm(U_target, ord="fro")
@@ -149,7 +135,15 @@ def shape_fidelity(U, U_target):
     )
 
 def average_transmission(U):
+    """Mean transmitted power over unit input basis states."""
+
     U = np.asarray(U, dtype=complex)
+
+    if U.ndim != 2 or U.size == 0:
+        raise ValueError("U must be a nonempty matrix.")
+
+    if not np.all(np.isfinite(U)):
+        raise ValueError("Matrix must be finite.")
 
     return float(
         np.linalg.norm(U, ord="fro")**2
