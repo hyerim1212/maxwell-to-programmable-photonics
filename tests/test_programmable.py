@@ -283,3 +283,30 @@ def test_invalid_loss_rejected(eta1, eta2):
             eta1,
             eta2,
         )
+
+def test_singular_value_invariance():
+    eta1, eta2 = 0.9, 0.4
+
+    U = programmable_matrix(
+        0.3, 1.2, 0.7,
+        theta1=0.6,
+        theta2=0.9,
+        eta1=eta1,
+        eta2=eta2,
+    )
+
+    singular_values = np.linalg.svd(
+        U,
+        compute_uv=False,
+    )
+
+    expected = np.sort(
+        np.sqrt([eta1, eta2])
+    )[::-1]
+
+    np.testing.assert_allclose(
+        singular_values,
+        expected,
+        atol=1e-12,
+        rtol=0,
+    )

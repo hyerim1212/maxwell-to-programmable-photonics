@@ -67,8 +67,11 @@ def relative_error(numerical_value: float | np.ndarray, reference_value: float |
     if not np.all(np.isfinite(reference_value)):
         raise ValueError("reference_value must contain only finite values.")
 
-    if np.any(np.isclose(reference_value == 0.0)):
-        raise ValueError("relative error is undefined when reference_value is zero. Use absolute_error or is_within_tolerance instead.")
+    if np.any(reference_value == 0.0):
+    raise ValueError(
+        "relative error is undefined when reference_value is zero. "
+        "Use absolute_error or is_within_tolerance instead."
+    )
 
     try:
         error = (np.abs(numerical_value - reference_value) / np.abs(reference_value))
@@ -168,11 +171,11 @@ def find_convergence_threshold(parameter_values: np.ndarray, numerical_values: n
     numerical_value = float(numerical_values[index])
     absolute_error_value = float(absolute_error(numerical_value, reference_value))
 
-    if np.isclose(reference_value == 0.0):
+    if reference_value == 0.0:
         relative_error_value = None
     else:
         relative_error_value = float(
-            relative_error(numerical_value, reference_value))
+        relative_error(numerical_value, reference_value))
 
     parameter_value = parameter_values[index]
 
