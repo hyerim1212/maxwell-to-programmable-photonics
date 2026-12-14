@@ -63,7 +63,6 @@ and compensability.
 
 | Notebook | Topic | Status |
 |---|---|---|
-| 00 | Mathematical foundations | In progress |
 | 01–03 | Electrostatics, electric potential, conductors, and dielectrics | Completed studies |
 | 04–05 | Magnetostatics, magnetic forces, and materials | Completed studies |
 | 06 | Maxwell's equations and electromagnetic induction | Completed |
