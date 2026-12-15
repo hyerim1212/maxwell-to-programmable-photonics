@@ -1,15 +1,10 @@
 import numpy as np
+from src.mzi import phase_matrix, coupler_matrix
 
 def programmable_matrix(
-    alpha,
-    phi,
-    beta,
-    *,
-    theta1=np.pi / 4,
-    theta2=np.pi / 4,
-    eta1=1.0,
-    eta2=1.0,
-):
+    alpha, phi, beta, *,
+    theta1=np.pi / 4, theta2=np.pi / 4,
+    eta1=1.0, eta2=1.0,):
     """Construct a programmable 2x2 optical transformation."""
 
     for eta in (eta1, eta2):
@@ -26,8 +21,7 @@ def programmable_matrix(
 
     L = np.diag([
         np.sqrt(eta1),
-        np.sqrt(eta2),
-    ])
+        np.sqrt(eta2),])
 
     return (
         phase_matrix(alpha)
@@ -37,6 +31,8 @@ def programmable_matrix(
         @ coupler_matrix(theta1)
         @ phase_matrix(beta)
     )
+
+
 
 def lossy_programmable_matrix(
     alpha, phi, beta, eta1, eta2
@@ -102,7 +98,7 @@ def synthesize_phases_new(U_target, tol=1e-12):
 
 
 def shape_fidelity(U, U_target):
-    """Normalized squared Frobenius overlap."""
+    """ Normalized squared Frobenius overlap."""
 
     U = np.asarray(U, dtype=complex)
     U_target = np.asarray(U_target, dtype=complex)
