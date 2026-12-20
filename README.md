@@ -144,8 +144,8 @@ The results distinguish transformability, fidelity, and optical throughput. A lo
 The final study investigates model-based phase calibration under simultaneous coupling errors, static phase offsets, and arm-dependent attenuation. The circuit model is
 
 $$U=D_{\mathrm{out}}(\alpha)C(\theta_2)P(\phi)LC(\theta_1)D_{\mathrm{in}}(\beta),\qquad 
-L=\begin{bmatrix}\sqrt{\eta_1} & 0
-\\0&\sqrt{\eta_2}\end{bmatrix}.$$
+L=\begin{bmatrix}\sqrt{\eta_1} & 0 \\
+0 & \sqrt{\eta_2}\end{bmatrix}.$$
 
 With independent unrestricted phase control, the combined maximum shape fidelity for the specified model and a nonzero transmission matrix is
 
