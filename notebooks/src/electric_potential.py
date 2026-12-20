@@ -44,6 +44,15 @@ def electrostatic_potential_energy(charge_positions: np.ndarray ,charges: np.nda
     energy = 0
     number = len(charges)
 
+    if (
+        charge_positions.ndim != 2
+        or charges.ndim != 1
+        or len(charge_positions) != len(charges)
+    ):
+        raise ValueError(
+            "Charge positions and charges must have compatible shapes."
+        )
+
     for i in range(number):
         for j in range(i+1, number):
             displacement = np.linalg.norm(charge_positions[i] - charge_positions[j])
@@ -54,14 +63,5 @@ def electrostatic_potential_energy(charge_positions: np.ndarray ,charges: np.nda
             e = K_e * charges[i] * charges[j] / displacement
 
             energy += e
-
-    if (
-        charge_positions.ndim != 2
-        or charges.ndim != 1
-        or len(charge_positions) != len(charges)
-    ):
-        raise ValueError(
-            "Charge positions and charges must have compatible shapes."
-        )
 
     return energy
