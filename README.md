@@ -281,5 +281,9 @@ See [`references/README.md`](references/README.md) for the complete reference re
 
 ## License
 
-No reuse license has been finalized. The current `LICENSE` file is a placeholder.
+This repository is publicly available as an academic
+portfolio and a record of independent computational studies.
+
+No open-source license has been granted.
+Please contact the author regarding reuse or redistribution.
 
