@@ -226,7 +226,11 @@ Passing tests or obtaining agreement to machine precision does not constitute ph
 
 ## Installation and Execution
 
-**Environment tested:** Python 3.14.3. The dependency list is provided in [`requirements.txt`](requirements.txt); exact dependency versions are not currently pinned.
+**Environment tested:** Python 3.14.3.
+
+Direct dependencies and their tested versions are specified
+in `requirements.txt`. Transitive dependencies are not
+fully locked.
 
 ```bash
 git clone https://github.com/hyerim1212/maxwell-to-programmable-photonics.git
