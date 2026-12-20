@@ -122,7 +122,7 @@ $$\cos^2(\theta_1+\theta_2)\leq |U_{11}|^2\leq \cos^2(\theta_1-\theta_2).$$
 
 Transformation accuracy and optical transmission are evaluated separately:
 
-$$F_{\mathrm{shape}}=\frac{|\operatorname{Tr}(U_t^\dagger U)|^2}{2\operatorname{Tr}(U^\dagger U)},\qquadT_{\mathrm{avg}}=\frac{\operatorname{Tr}(U^\dagger U)}{2},$$
+$$F_{\mathrm{shape}}=\frac{|\operatorname{Tr}(U_t^\dagger U)|^2}{2\operatorname{Tr}(U^\dagger U)},\qquad T_{\mathrm{avg}}=\frac{\operatorname{Tr}(U^\dagger U)}{2},$$
 
 where $U_t$ is a unitary target and $U\neq0$. For a target mixing ratio $p_t$ and an achievable mixing ratio $p$, optimized phase alignment in the lossless model gives
 
@@ -143,7 +143,9 @@ The results distinguish transformability, fidelity, and optical throughput. A lo
 
 The final study investigates model-based phase calibration under simultaneous coupling errors, static phase offsets, and arm-dependent attenuation. The circuit model is
 
-$$U=D_{\mathrm{out}}(\alpha)C(\theta_2)P(\phi)LC(\theta_1)D_{\mathrm{in}}(\beta),\qquad L=\begin{bmatrix}\sqrt{\eta_1}&0\\0&\sqrt{\eta_2}\end{bmatrix}.$$
+$$U=D_{\mathrm{out}}(\alpha)C(\theta_2)P(\phi)LC(\theta_1)D_{\mathrm{in}}(\beta),\qquad 
+L=\begin{bmatrix}\sqrt{\eta_1} & 0
+\\0&\sqrt{\eta_2}\end{bmatrix}.$$
 
 With independent unrestricted phase control, the combined maximum shape fidelity for the specified model and a nonzero transmission matrix is
 
