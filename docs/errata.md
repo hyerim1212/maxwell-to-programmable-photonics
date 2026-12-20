@@ -32,6 +32,7 @@ Passing the existing 16 tests and executing the code-bearing notebooks sequentia
 | E07 | magnetostatics.py | Requested and actual circular-loop segment counts differ | Error confirmed · Correction proposed |
 | E08 | magnetostatics.py | Missing singularity checks for observation points on the line-current path | Error confirmed · Correction proposed |
 | E09 | Charge-superposition functions | Some inputs silently ignored when position and charge arrays have different lengths | Confirmed by code inspection · Correction proposed |
+| E10 | Notebook 12, Case 2 | Inconsistent trace expansion in the maximum shape fidelity derivation | Error confirmed → Correction proposed |
 
 ## E01. Units in the Wire-Radius Sweep and Current-Axis Label
 
@@ -207,6 +208,38 @@ magnetic_field_line_current(
 **Impact:** Invalid inputs can produce a result that includes only some of the charges. This entry does not, by itself, invalidate existing notebook results calculated with matching arrays.
 
 **Reverification criteria:** Confirm that valid inputs remain accepted and that inputs containing either one extra charge or one extra position are both rejected.
+
+## E10. Trace Expansion in the Maximum Shape Fidelity Derivation
+
+**Location:** [Notebook 12](../notebooks/12_programmable_photonic_transformations.ipynb), Case 2 — Coupling Errors and Reachability
+
+**Issue:** The intermediate expression for the trace of
+$U_t^\dagger U$ omits two contributions from the matrix
+elements, resulting in an inconsistent factor of two
+in the subsequent inequality.
+
+**Correction:** For two $2\times2$ unitary matrices, define
+
+$$p_t=|(U_t)_{11}|^2,\qquad p=|U_{11}|^2.$$
+
+By the triangle inequality,
+
+$$
+\begin{aligned}
+|\operatorname{Tr}(U_t^\dagger U)|
+&\leq \sum_{i,j}|(U_t)_{ij}^*U_{ij}|\\
+&=2\left[\sqrt{p_tp}
++\sqrt{(1-p_t)(1-p)}\right].
+\end{aligned}
+$$
+
+With independent input and output phase control, the upper bound is attainable for the prescribed
+mixing ratio. Therefore,
+
+$$F_{\mathrm{shape,max}}(p)=\left[\sqrt{p_tp}+\sqrt{(1-p_t)(1-p)}\right]^2.$$
+
+**Impact:** The final analytical fidelity expression and its numerical implementation remain valid. The error
+affects the intermediate mathematical derivation, not the numerical conclusions.
 
 ## Clarifications on Interpretation and Scope
 
