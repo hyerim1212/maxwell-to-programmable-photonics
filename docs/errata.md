@@ -270,3 +270,25 @@ Printing an error must also be distinguished from checking it and failing when a
 ## Future Updates
 
 When an original file is corrected, add the correction commit, rerun environment, and corrected results to the corresponding ID. Retain the existing errata record and update its status rather than deleting it. If only some numerical results, figures, or text have been updated, state what remains outstanding.
+
+## Final Verification Status
+
+The original notebooks are retained as historical records
+of the learning and numerical investigation process.
+
+The corrections documented in E01–E05 and E10 are not
+retroactively applied to the original notebook contents.
+
+The reusable Python modules associated with E06–E09
+have been corrected and verified through regression tests
+and additional numerical checks.
+
+### Verification Environment
+
+- Python: 3.14.3
+- Verification baseline: commit `22551bd`
+- Automated regression tests: 84 passed
+
+The documented corrections and successful regression
+tests do not imply that all historical notebook outputs
+or figures have been updated or independently validated.
