@@ -143,11 +143,11 @@ The results distinguish transformability, fidelity, and optical throughput. A lo
 
 The final study investigates model-based phase calibration under simultaneous coupling errors, static phase offsets, and arm-dependent attenuation. The circuit model is
 
-$$U=D_{\mathrm{out}}(\alpha)C(\theta_2)P(\phi)LC(\theta_1)D_{\mathrm{in}}(\beta),\qquadL=\begin{bmatrix}\sqrt{\eta_1}&0\\0&\sqrt{\eta_2}\end{bmatrix}.$$
+$$U=D_{\mathrm{out}}(\alpha)C(\theta_2)P(\phi)LC(\theta_1)D_{\mathrm{in}}(\beta),\qquad L=\begin{bmatrix}\sqrt{\eta_1}&0\\0&\sqrt{\eta_2}\end{bmatrix}.$$
 
 With independent unrestricted phase control, the combined maximum shape fidelity for the specified model and a nonzero transmission matrix is
 
-$$F_{\max}^{\mathrm{combined}}= F_{\max}^{\mathrm{coupling}}F_{\mathrm{loss}},\qquadF_{\mathrm{loss}}=\frac{(\sqrt{\eta_1}+\sqrt{\eta_2})^2}{2(\eta_1+\eta_2)}.$$
+$$F_{\max}^{\mathrm{combined}}= F_{\max}^{\mathrm{coupling}}F_{\mathrm{loss}},\qquad F_{\mathrm{loss}}=\frac{(\sqrt{\eta_1}+\sqrt{\eta_2})^2}{2(\eta_1+\eta_2)}.$$
 
 The residual infidelity is decomposed into a physical lower bound and the numerical optimization gap:
 
@@ -158,7 +158,7 @@ $$J_{\mathrm{obtained}}=J_{\min}+\left(J_{\mathrm{obtained}}-J_{\min}\right),\qq
 At the investigated interior-target reachability boundaries ($0<p_t<1$), the phase-optimized infidelity profile exhibits quartic behavior,
 
 $$
-J_{\mathrm{profile}}=O((\Delta\phi)^4),
+J_{\mathrm{profile}} = O((\Delta\phi)^4),
 $$
 
 with fitted power-law exponents of approximately 3.992 for both common-mode and differential-mode coupling perturbations. Each 102-point boundary sweep met the specified accuracy in 101 cases; the exception occurred at the critical point, despite successful optimizer termination. This identifies a connection between physical reachability constraints and the local optimization landscape.
