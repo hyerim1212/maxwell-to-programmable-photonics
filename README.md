@@ -108,7 +108,7 @@ For the investigated opposite gap shifts of $\pm0.05\,\mu\mathrm{m}$, the expone
 
 This illustrates how symmetry-induced cancellation can produce different sensitivity orders and how coupling-angle errors can impose residual leakage that phase tuning alone cannot eliminate.
 
-[Phase calibration and residual leakage](figures/11_mach_zehnder_interferometers/case3_phase_calibration_leakage.png)
+![Phase calibration and residual leakage](figures/11_mach_zehnder_interferometers/case3_phase_calibration_leakage.png)
 
 ### 4. Transformation reachability and optical attenuation
 
