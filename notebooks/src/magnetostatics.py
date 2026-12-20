@@ -67,7 +67,12 @@ def circular_loop_points(radius: float, number_of_segments: int, center: np.ndar
         raise ValueError(
             "normal_axis must be 'x', 'y', or 'z'.")
 
-    phi = np.linspace(0.0, 2.0 * np.pi, number_of_segments)
+    phi = np.linspace(0.0, 2.0 * np.pi, number_of_segments + 1)
+
+    points = circular_loop_points(0.1, 30)
+
+    assert len(points) - 1 == 30
+    assert np.allclose(points[0], points[-1])
 
     cosine = radius * np.cos(phi)
     sine = radius * np.sin(phi)
