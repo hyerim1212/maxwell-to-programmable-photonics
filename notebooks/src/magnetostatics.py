@@ -63,9 +63,6 @@ def magnetic_field_line_current(observation_point: np.ndarray, wire_points: np.n
     displacements = (observation_point[None, :]- segment_midpoints)
     distances = np.linalg.norm(displacements, axis=1)
 
-    if np.any(np.isclose(distances, 0.0)):
-        raise ValueError("The magnetic field is singular on the line-current path.")
-
     cross_products = np.cross(segment_vectors, displacements)
     contributions = (cross_products / distances[:, None] ** 3)
 
@@ -95,11 +92,6 @@ def circular_loop_points(radius: float, number_of_segments: int, center: np.ndar
             "normal_axis must be 'x', 'y', or 'z'.")
 
     phi = np.linspace(0.0, 2.0 * np.pi, number_of_segments + 1)
-
-    points = circular_loop_points(0.1, 30)
-
-    assert len(points) - 1 == 30
-    assert np.allclose(points[0], points[-1])
 
     cosine = radius * np.cos(phi)
     sine = radius * np.sin(phi)

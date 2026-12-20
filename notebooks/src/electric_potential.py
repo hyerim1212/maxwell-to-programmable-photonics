@@ -55,4 +55,13 @@ def electrostatic_potential_energy(charge_positions: np.ndarray ,charges: np.nda
 
             energy += e
 
+    if (
+        charge_positions.ndim != 2
+        or charges.ndim != 1
+        or len(charge_positions) != len(charges)
+    ):
+        raise ValueError(
+            "Charge positions and charges must have compatible shapes."
+        )
+
     return energy
