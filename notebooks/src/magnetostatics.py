@@ -28,8 +28,35 @@ def magnetic_field_line_current(observation_point: np.ndarray, wire_points: np.n
     segment_vectors = wire_points[1:] - wire_points[:-1] 
     segment_lengths = np.linalg.norm(segment_vectors,axis=1)
 
+
     if np.any(np.isclose(segment_lengths, 0.0)):
         raise ValueError("Consecutive wire points must not coincide.")
+
+    relative = observation_point[None, :] - wire_points[:-1]
+
+    t = (
+        np.sum(relative * segment_vectors, axis=1)
+        / segment_lengths**2
+    )
+    
+    t = np.clip(t, 0.0, 1.0)
+    
+    closest_points = (
+        wire_points[:-1]
+        + t[:, None] * segment_vectors
+    )
+    
+    path_distances = np.linalg.norm(
+        observation_point[None, :] - closest_points,
+        axis=1
+    )
+    
+    path_atol = 1e-12  # [m]
+    
+    if np.any(path_distances <= path_atol):
+        raise ValueError(
+            "The magnetic field is singular on the line-current path."
+        )
 
     segment_midpoints = 0.5 * (wire_points[1:] + wire_points[:-1])
 

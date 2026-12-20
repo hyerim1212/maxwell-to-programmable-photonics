@@ -16,6 +16,21 @@ def electric_potential_point_charge(observation_point: np.ndarray, charge_positi
 def electric_potential_multiple_charges(observation_point: np.ndarray, charge_positions: np.ndarray, charges: np.ndarray) -> float:
     potential = 0.0
 
+    observation_point = np.asarray(observation_point, dtype=float)
+    charge_positions = np.asarray(charge_positions, dtype=float)
+    charges = np.asarray(charges, dtype=float)
+    
+    if observation_point.ndim != 1 or charges.ndim != 1:
+        raise ValueError("Invalid input dimensions.")
+    
+    if charge_positions.shape != (
+        charges.size,
+        observation_point.size
+    ):
+        raise ValueError(
+            "Charge positions and charges must have compatible shapes."
+        )
+
     for position, charge in zip(charge_positions, charges):
         potential += electric_potential_point_charge(observation_point, position, charge)
 
