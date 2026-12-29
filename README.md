@@ -284,7 +284,6 @@ See [`references/README.md`](references/README.md) for the complete reference re
 - Hecht, *Optics*.
 - Pollock and Lipson, *Integrated Photonics*.
 - Chrostowski and Hochberg, *Silicon Photonics Design: From Devices to Systems*.
-- Han et al., “Large-scale silicon photonic switches with movable directional couplers,” *Optica* (2015).
 
 ## License
 
