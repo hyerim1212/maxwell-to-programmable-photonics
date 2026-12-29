@@ -225,6 +225,7 @@ Passing tests or obtaining agreement to machine precision does not constitute ph
 ├── tests/           # Automated regression tests
 ├── docs/            # Errata and supporting documents
 ├── references/      # Textbooks and research articles
+├── report/      # Final technical report
 ├── daily_logs/      # Project development record
 ├── requirements.txt
 └── README.md
