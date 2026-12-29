@@ -219,13 +219,13 @@ Passing tests or obtaining agreement to machine precision does not constitute ph
 
 ```text
 .
+├── report/          # Final technical report
 ├── notebooks/       # Notebook 01–13
-│   └── src/        # Reusable electromagnetic and photonic models
+│   └── src/         # Reusable electromagnetic and photonic models
 ├── figures/         # Exported numerical results
 ├── tests/           # Automated regression tests
 ├── docs/            # Errata and supporting documents
 ├── references/      # Textbooks and research articles
-├── report/      # Final technical report
 ├── daily_logs/      # Project development record
 ├── requirements.txt
 └── README.md
