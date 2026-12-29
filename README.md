@@ -4,6 +4,10 @@
 
 ## Overview
 
+### Final Technical Report
+
+[Physics-Based Modeling of Programmable Photonic Circuits: From Waveguide Eigenmodes to the Limits of Phase-Only Calibration](report/final_report.pdf)
+
 This project develops a physics-based modeling framework connecting classical electromagnetism to programmable optical transformations. Starting from Maxwell's equations, it progresses through dielectric interfaces, guided-wave eigenmodes, coupled-mode theory, Mach–Zehnder interferometers (MZIs), and phase-only calibration of nonideal two-port photonic circuits.
 
 **Core notebook studies completed (December 2026).** Notebooks 01–13 form the complete learning and numerical investigation record. The final studies distinguish physical limitations on achievable transformations from numerical optimization errors.
