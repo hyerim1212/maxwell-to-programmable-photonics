@@ -126,11 +126,11 @@ $$\cos^2(\theta_1+\theta_2)\leq |U_{11}|^2\leq \cos^2(\theta_1-\theta_2).$$
 
 Transformation accuracy and optical transmission are evaluated separately:
 
-$$F_{\mathrm{shape}}=\frac{|\operatorname{Tr}(U_t^\dagger U)|^2}{2\operatorname{Tr}(U^\dagger U)},\qquad T_{\mathrm{avg}}=\frac{\operatorname{Tr}(U^\dagger U)}{2},$$
+$$F_{\mathrm{shape}} = \frac{|\mathrm{Tr}(U_t^\dagger U)|^2}{2\mathrm{Tr}(U^\dagger U)},\qquad T_{\mathrm{avg}}=\frac{\mathrm{Tr}(U^\dagger U)}{2},$$
 
 where $U_t$ is a unitary target and $U\neq0$. For a target mixing ratio $p_t$ and an achievable mixing ratio $p$, optimized phase alignment in the lossless model gives
 
-$$F_{\max}(p)=\left[\sqrt{p_tp}+\sqrt{(1-p_t)(1-p)}\right]^2.$$
+$$F_{\max}(p)=\left[\sqrt{p_tp} + \sqrt{(1-p_t)(1-p)}\right]^2.$$
 
 | Arm power transmission $(\eta_1,\eta_2)$ | Maximum shape fidelity with ideal couplers | Average transmission |
 |---|---:|---:|
